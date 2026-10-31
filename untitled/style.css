@@ -54,7 +54,11 @@ li > a:hover {
 }
 
 /* MAIN */
-
+h4{
+    border-block-style: solid;
+    border-top: none;
+    display: inline-block;
+}
 main{
     display:grid;
     grid-template-columns: 150px 1fr;
