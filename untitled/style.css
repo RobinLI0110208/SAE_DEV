@@ -43,11 +43,18 @@ nav ul {
 li > a{
     text-decoration: none;
 }
+aside a,
+aside a:visited {
+    color: black;
+    text-decoration: none;
+}
 li > a:hover {
     color: #d245ed;
     background-color: #7b0fc9;
 }
+
 /* MAIN */
+
 main{
     display:grid;
     grid-template-columns: 150px 1fr;
@@ -75,7 +82,7 @@ footer{
     text-align: center;
     font-weight: 50;
 }
-#BDD {
+#BDDEn {
     display: block;
     margin-left: auto;
     margin-right: auto;
@@ -90,9 +97,8 @@ footer{
 aside{
     background-color: #7b0fc9;
 }
-
-aside ul {
-    gap: 8rem;
-    list-style: none;
+h3{
+    text-align: center;
 }
+
 
