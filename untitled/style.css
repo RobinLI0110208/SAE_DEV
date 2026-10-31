@@ -4,6 +4,10 @@
     box-sizing:border-box;
 }
 
+html{
+    scroll-behavior: smooth;
+}
+
 body{
     font-family: Arial, sans-serif;
     background-color:#f5f1f8;
@@ -12,8 +16,10 @@ body{
 /* HEADER */
 
 header{
-    background:linear-gradient(90deg,#7b0fc9,#b624ff);
+    background:#7b0fc9;
     padding:2rem;
+    border-bottom: solid black;
+    border-width: 5px;
 }
 
 header h1{
@@ -30,22 +36,32 @@ nav {
 }
 nav ul {
     display :flex;
-    gap: 5rem;
+    gap: 8rem;
     list-style: none;
 }
 
-/* SECTION */
-
+li > a{
+    text-decoration: none;
+}
+li > a:hover {
+    color: #d245ed;
+    background-color: #7b0fc9;
+}
+/* MAIN */
+main{
+    display:grid;
+    grid-template-columns: 150px 1fr;
+}
+/* Section */
 .TitreSec{
     font-size: 1.5rem;
-    font-weight: 750;
-    padding-top: 1.5em;
-    padding-bottom: 1rem;
-    padding-left: 20em;
+    font-weight: 700;
+    margin-left: 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 0.9rem;
     display: inline-block;
-    border-bottom: 4px dashed #000000;
+    border-bottom: 4px dashed black;
 }
-
 
 article {
     padding-right: 30em;
@@ -54,3 +70,29 @@ article > p {
     padding-bottom: 0.70em;
     padding-top: 1em;
 }
+footer{
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    font-weight: 50;
+}
+#BDD {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 900px;
+}
+#PHOTOS {
+    text-align: center;
+    padding-bottom: 1rem;
+    border-bottom: 4px dashed #000000;
+}
+/*ASIDE*/
+aside{
+    background-color: #7b0fc9;
+}
+
+aside ul {
+    gap: 8rem;
+    list-style: none;
+}
+
