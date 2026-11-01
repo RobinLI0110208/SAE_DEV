@@ -38,7 +38,7 @@
                 total généré à ce jour avec les fournisseurs de l’UE ?<br>
 
             </h4>
-            <p><br>
+            <div><br>
                 L'intérêt de la requête dans le contexte:<br>
                 Cette requête SQL permet à KDou de mesurer le chiffre d’affaires généré par les fournisseurs de l’Union européenne. Elle aide à analyser l’origine des produits, à envisager des approvisionnements plus locaux pour réduire l’impact environnemental et à renforcer son image éco-responsable, tout en recherchant une meilleure rentabilité.
                 <br><br>
@@ -51,10 +51,11 @@
                 INNER JOIN DetailCommande ON Produit.[RefProd] = DetailCommande.[Réf produit]<br>
                 WHERE Pays.UE="Membre";<br><br>
                 Explication de la conception:<br>
-                concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
+                 Pour concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
                 <br><br>
                 Résultat:<br>
-                <img src="requete 2.png" alt = "caca" height="58" width="152"/></p>
+                <img src="requete 2.png" alt = "caca" height="58" width="152"/>
+            </div>
         </article>
         <article>
             <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1>
