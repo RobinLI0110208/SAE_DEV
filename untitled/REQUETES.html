@@ -51,7 +51,7 @@
                 INNER JOIN DetailCommande ON Produit.[RefProd] = DetailCommande.[Réf produit]<br>
                 WHERE Pays.UE="Membre";<br><br>
                 Explication de la conception:<br>
-                 Pour concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
+                concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
                 <br><br>
                 Résultat:<br>
                 <img src="requete 2.png" alt = "caca" height="58" width="152"/>
