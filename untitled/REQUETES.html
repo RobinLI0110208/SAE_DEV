@@ -31,12 +31,11 @@
         </ul>
     </aside>
     <section>
+        <h1 id ="Econo" class="TitreSec">Ecocomie de KDou</h1><br><br>
         <article>
-            <h1 id ="Econo" class="TitreSec">Ecocomie de KDou</h1><br><br>
             <h4>
-                Requetes n°2: On veut comme indicateur le CA
+                Requetes n°1: On veut comme indicateur le CA
                 total généré à ce jour avec les fournisseurs de l’UE ?<br>
-
             </h4>
             <div><br>
                 L'intérêt de la requête dans le contexte:<br>
@@ -54,11 +53,35 @@
                 Pour concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
                 <br><br>
                 Résultat:<br>
-                <img src="requete 2.png" alt = "caca" height="58" width="152"/>
+                <img src="requete 2.png" alt = "Table résultat de la requête 1" height="58" width="152"/>
             </div>
         </article>
         <article>
-            <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1>
+        <h4>
+            Requetes n°2: Nous cherchons des clients pilotes d'un réseau partenaire ayant autant de commandes que les clients partenaires<br>
+        </h4>
+        <div><br>
+            L'intérêt de la requête dans le contexte:<br>
+            Cette requête permet à KDou de repérer les clients partenaires ayant autant de commandes que leur client pilote. Elle aide à évaluer l'efficacité du réseau de partenaires et à identifier les partenaires les plus actifs afin de mieux comprendre les relations commerciales au sein de celui-ci.
+            <br><br>
+            Requête en SQL:<br>
+            SELECT CPart.Societe AS Partenaire, CPilo.Societe AS Pilote<br>
+            FROM Clientele AS CPart INNER JOIN Clientele AS CPilo ON CPart.CodeCliPart = CPilo.CodeCli<br>
+            WHERE ((((SELECT Count(*)
+            FROM Commande<br>
+            WHERE CodeCli = CPart.CodeCli))=(SELECT Count(*)
+            FROM Commande<br>
+            WHERE CodeCli = CPilo.CodeCli)))<br>
+            Explication de la conception:<br>
+            Pour concevoir cette requête, on utilise la table Clientele, qu'on joint avec elle-même afin de relier les clients partenaires à leurs clients pilotes, ainsi que la table Commande. Il a ensuite fallu compter le nombre de commandes de chaque client afin de comparer l'activité des clients partenaires avec celle de leurs clients pilotes. Enfin, on ne conserve que les couples ayant le même nombre de commandes.
+            <br><br>
+            Résultat:<br>
+            <img src="Requete5.png" alt = "Table résultat de la requête 2"/>
+        </div>
+        </article>
+        <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1>
+        <article>
+
         </article>
     </section>
 </main>
