@@ -33,15 +33,15 @@
     <section>
         <h1 id ="Econo" class="TitreSec">Ecocomie de KDou</h1><br><br>
         <article>
-            <h4>
+            <h4 class="requete">
                 Requetes n°1: On veut comme indicateur le CA
                 total généré à ce jour avec les fournisseurs de l’UE ?<br>
             </h4>
             <div><br>
-                L'intérêt de la requête dans le contexte:<br>
+                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
                 Cette requête SQL permet à KDou de mesurer le chiffre d’affaires généré par les fournisseurs de l’Union européenne. Elle aide à analyser l’origine des produits, à envisager des approvisionnements plus locaux pour réduire l’impact environnemental et à renforcer son image éco-responsable, tout en recherchant une meilleure rentabilité.
                 <br><br>
-                Requête en SQL:<br>
+                <h4 class = "ptititre">Requête en SQL:</h4><br>
                 SELECT Sum([DetailCommande].[Quantité]*[Produit].[CoutAchat]*[Categorie].[CoefMarge]*(1-[DetailCommande].[Remise (%)])) AS CA_Total_UE
                 <br>FROM (((Pays INNER JOIN Fournisseur
                 <br>ON Pays.NoPays = Fournisseur.NoPays)<br>
@@ -49,22 +49,22 @@
                 INNER JOIN Categorie ON Produit.CodeCateg = Categorie.CodeCateg)<br>
                 INNER JOIN DetailCommande ON Produit.[RefProd] = DetailCommande.[Réf produit]<br>
                 WHERE Pays.UE="Membre";<br><br>
-                Explication de la conception:<br>
+                <h4 class = "ptititre">Explication de la conception:</h4><br>
                 Pour concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
                 <br><br>
-                Résultat:<br>
+                <h4 class = "ptititre">Résultat:</h4><br>
                 <img src="requete 2.png" alt = "Table résultat de la requête 1" height="58" width="152"/>
             </div>
         </article>
         <article>
-        <h4>
+        <h4 class="requete">
             Requetes n°2: Nous cherchons des clients pilotes d'un réseau partenaire ayant autant de commandes que les clients partenaires<br>
         </h4>
         <div><br>
-            L'intérêt de la requête dans le contexte:<br>
+            <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
             Cette requête permet à KDou de repérer les clients partenaires ayant autant de commandes que leur client pilote. Elle aide à évaluer l'efficacité du réseau de partenaires et à identifier les partenaires les plus actifs afin de mieux comprendre les relations commerciales au sein de celui-ci.
             <br><br>
-            Requête en SQL:<br>
+            <h4 class = "ptititre">Requête en SQL:</h4><br>
             SELECT CPart.Societe AS Partenaire, CPilo.Societe AS Pilote<br>
             FROM Clientele AS CPart INNER JOIN Clientele AS CPilo ON CPart.CodeCliPart = CPilo.CodeCli<br>
             WHERE ((((SELECT Count(*)
@@ -72,16 +72,36 @@
             WHERE CodeCli = CPart.CodeCli))=(SELECT Count(*)
             FROM Commande<br>
             WHERE CodeCli = CPilo.CodeCli)))<br>
-            Explication de la conception:<br>
+            <h4 class = "ptititre">Explication de la conception:</h4><br>
             Pour concevoir cette requête, on utilise la table Clientele, qu'on joint avec elle-même afin de relier les clients partenaires à leurs clients pilotes, ainsi que la table Commande. Il a ensuite fallu compter le nombre de commandes de chaque client afin de comparer l'activité des clients partenaires avec celle de leurs clients pilotes. Enfin, on ne conserve que les couples ayant le même nombre de commandes.
             <br><br>
-            Résultat:<br>
+            <h4 class = "ptititre">Résultat:</h4><br>
             <img src="Requete5.png" alt = "Table résultat de la requête 2"/>
         </div>
         </article>
-        <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1>
+        <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1><br><br>
         <article>
-
+            <h4 class = "requete">
+                Requetes n°3: Nous cherchons combien de produits proviennet de fournisseurs hors Union européenne<br>
+            </h4>
+            <div><br>
+                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4>
+                Cette requête permet à KDou de voir son impact environmentale en observant combien de produits proviennent de fournisseur non européenne. Nous saurons donc combien de produits ont un voyage plus long et donc plus polluant. Cela pourrait permettre de réflechir à des solutions plus local.
+                <br><br>
+                <h4 class = "ptititre">Requête en SQL:</h4>
+                SELECT Count(*) AS NbProduitsHorsUE<br>
+                FROM Pays
+                INNER JOIN Fournisseur<br>
+                ON Pays.NoPays = Fournisseur.NoPays<br>
+                INNER JOIN Produit<br>
+                ON Fournisseur.NoFour = Produit.NoFour<br>
+                WHERE Pays.UE <> "Membre";<br><br>
+                <h4 class = "ptititre">Explication de la conception:</h4>
+                Pour concevoir cette requête, on utilise les tables Fournisseur, Produit, Categorie et DetailCommande, reliées par des INNER JOIN. La fonction SUM() permet de calculer le chiffre d'affaires de chaque fournisseur tandis que GROUP BY regroupe les résultats par société. Enfin, TOP 1 permet de ne conserver que le fournisseur ayant généré le plus de chiffre d'affaires.
+                <br><br>
+                <h4 class = "ptititre">Résultat:</h4>
+                <img src="RRequete.png" alt = "Table résultat de la 3"/>
+            </div>
         </article>
     </section>
 </main>
