@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html"
+      xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <link href="style.css" rel="stylesheet">
+    <title>KDou BDD</title>
+</head>
+<body>
+<header>
+    <h1 id="Titre">
+        Compte Rendu SAE 1.04
+    </h1>
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="menu-btn">
+        ☰
+    </label>
+    <nav><ul>
+        <li><a href="Acceuil.html">Acceuil</a></li>
+        <li><a href = "BDD%20KDOU.html">BDD KDou</a></li>
+        <li><a href = "REQUETES.html">Requête</a></li>
+    </ul>
+    </nav>
+</header>
+<main>
+    <aside>
+        <h3>Navigation <br>Page</h3>
+        <ul>
+            <li><a href = "#PHOTOS">Base de données</a></li>
+            <li><a href = "#Client">Partie Client</a></li>
+            <li><a href = "#Fournisseur">Partie KDou</a></li>
+        </ul>
+    </aside>
+<section>
+    <h1 id="PHOTOS">Base de Données de KDOU</h1>
+    <article>
+    <img id = "BDDEn" src="Bdd.png" alt="Base de données de KDou">
+    </article>
+    <h1 id = "Client" class = "TitreSec"> Partie Clients</h1>
+    <article>
+        <p>La gestion des clients repose principalement sur les tables Clientele, Commande et DetailCommande.<br>
+        La table Clientele contient toutes les informations concernant les clients de l'entreprise KDou, telles que leur société, leur contact, leur adresse ou encore leur pays. Chaque client est identifié de manière unique grâce à son code client
+        </p>
+        <img class = "Exem" src="Client.png" alt="Table Client">
+        <p>Lorsqu'un client effectue un achat, une entrée est créée dans la table Commande. Cette table enregistre les informations liées à la commande comme sa date, sa date d'envoi ou encore son port. Bien évidemment le code du client y est inscrit également afin d'identifier qui à fait la
+        </p>
+        <img class = "Exem" src="Commande.png" alt="Table Commande">
+        <p>Le dernier pont entre le côté client et le côté des fournisseurs et de KDou est la table Detail commande qui va garder comme information le produit acheté, sa quantité et le prix de celui ci. Elle est relié à la table Commande grace au N°Commande.
+        </p>
+        <img class = "Exem" src="DC.png" alt="Table Détail Commande">
+    </article>
+    <h1 id = "Fournisseur" class = "TitreSec"> Du Côté des Fournisseur</h1>
+    <article>
+        <p>
+            Une fois la table Detail Commande passé, le retde des tables appartiennent au côté KDou.<br>
+            Dans un premier temps, la base de données possède la table produit ayant des informations comme le nom du produit, la quantité de celui ci par unité de commande, le prix à  l'achat, et la quantité en stock.<br>
+            La table possède également le Numéro du fournisseur qui le possède, et le numéro du produit afin de l'identifier dans la table détail commande.
+        </p>
+        <img class = "Exem" src="Produit.png" alt="Table Produit">
+        <p>
+            Nous avons ensuite des informations sur les catégories des produits, si ce sont des produits laitiers, des produits carnées, des boissons etc...
+        </p>
+        <img class = "Exem" src="Cat.png" alt="Table Catégorie">
+        <p>
+            Finalement nous avons la totalité des fournisseurs de KDou avec leur Numéros de societé, leur contact, leur fonction, leur adresse, ville, région, et Pays.<br> Elle est relié à la table Pays, et à la table produit par son numéro de fournisseur.
+        </p>
+        <img class = "Exem" src="Four.png" alt="Table Fournisseur">
+    </article>
+</section>
+</main>
+<footer>
+    © Site pour la SAE de Base de données de la période A des BUT1 à l'IUT Paris Rives de Seines
+</footer>
+</body>
+</html>
