@@ -31,17 +31,19 @@
         </ul>
     </aside>
     <section>
-        <h1 id ="Econo" class="TitreSec">Ecocomie de KDou</h1><br><br>
         <article>
-            <h4 class="requete">
-                Requetes n°1: On veut comme indicateur le CA
+            <h1 id ="Econo" class="TitreSec">Ecocomie de KDou</h1><br><br>
+
+            <h4>
+                Requetes n°2: On veut comme indicateur le CA
                 total généré à ce jour avec les fournisseurs de l’UE ?<br>
+
             </h4>
             <div><br>
-                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
+                L'intérêt de la requête dans le contexte:<br>
                 Cette requête SQL permet à KDou de mesurer le chiffre d’affaires généré par les fournisseurs de l’Union européenne. Elle aide à analyser l’origine des produits, à envisager des approvisionnements plus locaux pour réduire l’impact environnemental et à renforcer son image éco-responsable, tout en recherchant une meilleure rentabilité.
                 <br><br>
-                <h4 class = "ptititre">Requête en SQL:</h4><br>
+                Requête en SQL:<br>
                 SELECT Sum([DetailCommande].[Quantité]*[Produit].[CoutAchat]*[Categorie].[CoefMarge]*(1-[DetailCommande].[Remise (%)])) AS CA_Total_UE
                 <br>FROM (((Pays INNER JOIN Fournisseur
                 <br>ON Pays.NoPays = Fournisseur.NoPays)<br>
@@ -49,59 +51,50 @@
                 INNER JOIN Categorie ON Produit.CodeCateg = Categorie.CodeCateg)<br>
                 INNER JOIN DetailCommande ON Produit.[RefProd] = DetailCommande.[Réf produit]<br>
                 WHERE Pays.UE="Membre";<br><br>
-                <h4 class = "ptititre">Explication de la conception:</h4><br>
+                Explication de la conception:<br>
                 Pour concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
                 <br><br>
-                <h4 class = "ptititre">Résultat:</h4><br>
-                <img src="requete 2.png" alt = "Table résultat de la requête 1" height="58" width="152"/>
+                Résultat:<br>
+                <img src="requete 2.png" alt = "caca" height="58" width="152"/><br><br><br>
             </div>
-        </article>
-        <article>
-        <h4 class="requete">
-            Requetes n°2: Nous cherchons des clients pilotes d'un réseau partenaire ayant autant de commandes que les clients partenaires<br>
-        </h4>
-        <div><br>
-            <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
-            Cette requête permet à KDou de repérer les clients partenaires ayant autant de commandes que leur client pilote. Elle aide à évaluer l'efficacité du réseau de partenaires et à identifier les partenaires les plus actifs afin de mieux comprendre les relations commerciales au sein de celui-ci.
-            <br><br>
-            <h4 class = "ptititre">Requête en SQL:</h4><br>
-            SELECT CPart.Societe AS Partenaire, CPilo.Societe AS Pilote<br>
-            FROM Clientele AS CPart INNER JOIN Clientele AS CPilo ON CPart.CodeCliPart = CPilo.CodeCli<br>
-            WHERE ((((SELECT Count(*)
-            FROM Commande<br>
-            WHERE CodeCli = CPart.CodeCli))=(SELECT Count(*)
-            FROM Commande<br>
-            WHERE CodeCli = CPilo.CodeCli)))<br>
-            <h4 class = "ptititre">Explication de la conception:</h4><br>
-            Pour concevoir cette requête, on utilise la table Clientele, qu'on joint avec elle-même afin de relier les clients partenaires à leurs clients pilotes, ainsi que la table Commande. Il a ensuite fallu compter le nombre de commandes de chaque client afin de comparer l'activité des clients partenaires avec celle de leurs clients pilotes. Enfin, on ne conserve que les couples ayant le même nombre de commandes.
-            <br><br>
-            <h4 class = "ptititre">Résultat:</h4><br>
-            <img src="Requete5.png" alt = "Table résultat de la requête 2"/>
-        </div>
-        </article>
-        <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1><br><br>
-        <article>
-            <h4 class = "requete">
-                Requetes n°3: Nous cherchons combien de produits proviennet de fournisseurs hors Union européenne<br>
+            <h4>
+                Requetes n°3: On veut comme indicateur le chiffre d’affaire
+                généré (montant total des ventes) annuel pour les catégories desserts ou boissons.<br>
+
             </h4>
             <div><br>
-                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4>
-                Cette requête permet à KDou de voir son impact environmentale. Les produits venant de fournisseurs européens font des trajets plus long et son donc plus polluants. KDou pourrait donc essayer de trouver plus de fournisseur locaux.
+                L'intérêt de la requête dans le contexte:<br><br>
+                Pilotage des gammes clés : Permet de suivre l'évolution annuelle du Chiffre d'Affaires net sur deux catégories stratégiques (Boissons et Desserts).<br><br>
+
+                Calcul de rentabilité réelle : Le calcul intègre la réalité commerciale de KDOU : le coût d'achat fournisseur, le coefficient de marge appliqué et les remises accordées aux clients.<br><br>
+
+                Reporting direct : Génère un tableau de bord immédiatement exploitable en réunion grâce à la ligne "TOTAL", évitant de devoir exporter les données vers Excel pour faire l'addition.<br>
                 <br><br>
-                <h4 class = "ptititre">Requête en SQL:</h4>
-                SELECT Count(*) AS NbProduitsHorsUE<br>
-                FROM Pays
-                INNER JOIN Fournisseur<br>
-                ON Pays.NoPays = Fournisseur.NoPays<br>
-                INNER JOIN Produit<br>
-                ON Fournisseur.NoFour = Produit.NoFour<br>
-                WHERE Pays.UE <> "Membre";<br><br>
-                <h4 class = "ptititre">Explication de la conception:</h4>
-                Pour concevoir cette requête, on utilise les tables Pays, Fournisseur et Produit, reliées entre elles grâce à des INNER JOIN. La condition WHERE permet de ne conserver que les produits provenant de fournisseurs situés hors de l'Union européenne. Enfin, la fonction COUNT(*) permet de compter le nombre de produits concernés.
+                Requête en SQL:<br>
+                SELECT CStr(Year(cmd.DateCde)) AS Annee, c.NomCateg, SUM(dc.Quantité * (p.CoutAchat * c.CoefMarge) * (1 - dc.[Remise (%)])) AS ChiffreAffaires<br>
+                FROM ((Categorie AS c<br>
+                INNER JOIN Produit AS p ON c.CodeCateg = p.[Codecateg])<br>
+                INNER JOIN DetailCommande AS dc ON p.[Refprod] = dc.[Réf produit])<br>
+                INNER JOIN Commande AS cmd ON dc.[N° commande] = cmd.[N° commande]<br>
+                WHERE c.NomCateg In ('Boissons','Desserts')<br>
+                GROUP BY Year(cmd.DateCde), c.NomCateg<br><br>
+
+                UNION ALL<br><br>
+
+                SELECT "" AS Annee, "TOTAL" AS NomCateg, SUM(dc.Quantité * (p.CoutAchat * c.CoefMarge) * (1 - dc.[Remise (%)])) AS ChiffreAffaires<br>
+                FROM ((Categorie AS c<br>
+                INNER JOIN Produit AS p ON c.CodeCateg = p.[Codecateg])<br>
+                INNER JOIN DetailCommande AS dc ON p.[Refprod] = dc.[Réf produit])<br>
+                INNER JOIN Commande AS cmd ON dc.[N° commande] = cmd.[N° commande]<br>
+                WHERE c.NomCateg In ('Boissons','Desserts');
                 <br><br>
-                <h4 class = "ptititre">Résultat:</h4>
-                <img src="RRequete.png" alt = "Table résultat de la 3"/>
-            </div>
+                Explication de la conception:<br>
+                La principale difficulté a été de faire fonctionner l'assemblage avec UNION ALL, car Microsoft Access bloquait la requête en signalant une incompatibilité de type. L'extraction de l'année renvoyait un nombre alors que la ligne du total général utilisait du texte pour la case vide, ce qui a obligé à chercher comment convertir l'année en texte pour aligner les deux structures. Un autre blocage est venu du fonctionnement même d'Access SQL, qui ne propose pas de fonction automatique de sous-totalisation : il a fallu comprendre qu'il n'y avait pas d'autre choix que de réécrire entièrement le bloc de calcul et de jointures une seconde fois pour fabriquer manuellement cette ligne de total. L'écriture du FROM a également posé problème à cause de la syntaxe très rigide d'Access, qui rejetait la requête tant que chaque niveau de jointure n'était pas scrupuleusement encadré par des parenthèses imbriquées. Enfin, les erreurs de champs introuvables ont nécessité des allers-retours en mode création pour démêler les légendes affichées à l'écran des véritables noms techniques des colonnes dans la base KDOU.<br><br>
+                Résultat:<br>
+                <img src="REQUETE2.png" alt = "caca" "/>
+        </article>
+        <article>
+            <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1>
         </article>
         <article>
             <h4 class = "requete">
