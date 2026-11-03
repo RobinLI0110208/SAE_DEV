@@ -54,10 +54,11 @@ li > a:hover {
 }
 
 /* MAIN */
-h4{
-    border-block-style: solid;
-    border-top: none;
-    display: inline-block;
+.requete{
+    display:inline-block;
+    border-bottom:2px solid black;
+    padding-bottom:0.3rem;
+    margin-bottom:1rem;
 }
 main{
     display:grid;
@@ -75,7 +76,7 @@ main{
 }
 
 article {
-    padding-right: 30em;
+    padding-right: 1rem;
 }
 article > p {
     padding-bottom: 0.70em;
@@ -153,4 +154,8 @@ h3{
 
 #menu-toggle{
     display:none;
+}
+
+.ptititre {
+    font-weight: bolder;
 }
