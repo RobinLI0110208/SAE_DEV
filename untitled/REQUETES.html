@@ -103,6 +103,40 @@
                 <img src="RRequete.png" alt = "Table résultat de la 3"/>
             </div>
         </article>
+        <article>
+            <h4 class = "requete">
+                Requetes n°4 : Nous cherchons a calculer le nombre de produits carnés non commandés actuellement
+            </h4>
+        <div><br>
+        <h4 class = "ptititre">L'intéret de cette requête dans le contexte : </h4> <br>
+            Cet indicateur sert à repérer les viandes qui ne se vendent pas du tout.
+            Pour KDou, cela permet de nettoyer le catalogue en supprimant les produits inutiles. En éliminant ces références, l'entreprise réduit ses coûts de stockage, améliore sa rentabilité et peut libérer de la place pour de futurs produits plus écologiques.
+        </h4>
+        <br><h4
+        class  "ptititre"> Requète en SQL :
+        </h4><br>
+
+            <p>   SELECT
+                Categorie.NomCateg,
+                Produit.RefProd,
+                Produit.NomProd<br>
+                FROM<br>
+                Categorie
+                INNER JOIN Produit ON
+            </br>Categorie.CodeCateg = Produit.CodeCateg <br>
+                WHERE<br>
+                Categorie.NomCateg = "Viandes"
+                AND Produit.RefProd NOT IN <br> (
+                SELECT
+                DetailCommande.[Réf produit]
+                FROM
+                DetailCommande
+                );
+            <P/>
+            <br>
+            <h4 class = "ptititre"> Explication de la conception :
+        </article>
+
     </section>
 </main>
 <footer>
