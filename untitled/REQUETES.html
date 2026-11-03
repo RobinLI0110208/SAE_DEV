@@ -57,6 +57,31 @@
                 Résultat:<br>
                 <img src="requete 2.png" alt = "caca" height="58" width="152"/><br><br><br>
             </div>
+        </article>
+        <article>
+            <h4 class="requete">
+                Requetes n°2: Nous cherchons des clients pilotes d'un réseau partenaire ayant autant de commandes que les clients partenaires<br>
+            </h4>
+            <div><br>
+                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
+                Cette requête permet à KDou de repérer les clients partenaires ayant autant de commandes que leur client pilote. Elle aide à évaluer l'efficacité du réseau de partenaires et à identifier les partenaires les plus actifs afin de mieux comprendre les relations commerciales au sein de celui-ci.
+                <br><br>
+                <h4 class = "ptititre">Requête en SQL:</h4><br>
+                SELECT CPart.Societe AS Partenaire, CPilo.Societe AS Pilote<br>
+                FROM Clientele AS CPart INNER JOIN Clientele AS CPilo ON CPart.CodeCliPart = CPilo.CodeCli<br>
+                WHERE ((((SELECT Count(*)
+                FROM Commande<br>
+                WHERE CodeCli = CPart.CodeCli))=(SELECT Count(*)
+                FROM Commande<br>
+                WHERE CodeCli = CPilo.CodeCli)))<br>
+                <h4 class = "ptititre">Explication de la conception:</h4><br>
+                Pour concevoir cette requête, on utilise la table Clientele, qu'on joint avec elle-même afin de relier les clients partenaires à leurs clients pilotes, ainsi que la table Commande. Il a ensuite fallu compter le nombre de commandes de chaque client afin de comparer l'activité des clients partenaires avec celle de leurs clients pilotes. Enfin, on ne conserve que les couples ayant le même nombre de commandes.
+                <br><br>
+                <h4 class = "ptititre">Résultat:</h4><br>
+                <img src="Requete5.png" alt = "Table résultat de la requête 2"/>
+            </div>
+        </article>
+        <article>
             <h4>
                 Requetes n°3: On veut comme indicateur le chiffre d’affaire
                 généré (montant total des ventes) annuel pour les catégories desserts ou boissons.<br>
@@ -95,6 +120,29 @@
         </article>
         <article>
             <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1>
+        </article>
+        <article>
+            <h4 class = "requete">
+                Requetes n°3: Nous cherchons combien de produits proviennet de fournisseurs hors Union européenne<br>
+            </h4>
+            <div><br>
+                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4>
+                Cette requête permet à KDou de voir son impact environmentale. Les produits venant de fournisseurs européens font des trajets plus long et son donc plus polluants. KDou pourrait donc essayer de trouver plus de fournisseur locaux.
+                <br><br>
+                <h4 class = "ptititre">Requête en SQL:</h4>
+                SELECT Count() AS NbProduitsHorsUE<br>
+                FROM Pays
+                INNER JOIN Fournisseur<br>
+                ON Pays.NoPays = Fournisseur.NoPays<br>
+                INNER JOIN Produit<br>
+                ON Fournisseur.NoFour = Produit.NoFour<br>
+                WHERE Pays.UE <> "Membre";<br><br>
+                <h4 class = "ptititre">Explication de la conception:</h4>
+                Pour concevoir cette requête, on utilise les tables Pays, Fournisseur et Produit, reliées entre elles grâce à des INNER JOIN. La condition WHERE permet de ne conserver que les produits provenant de fournisseurs situés hors de l'Union européenne. Enfin, la fonction COUNT() permet de compter le nombre de produits concernés.
+                <br><br>
+                <h4 class = "ptititre">Résultat:</h4>
+                <img src="RRequete.png" alt = "Table résultat de la 3"/>
+            </div>
         </article>
         <article>
             <h4 class = "requete">
