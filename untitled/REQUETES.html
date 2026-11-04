@@ -177,6 +177,50 @@
             <br>
             <h4 class = "ptititre"> Explication de la conception :
         </article>
+        <article>
+            <h4 class="requete">
+                <br>Requetes n°5 : Afficher le nom de la société de chaque fournisseur, sa ville et son pays d'origine (en français), triés par ordre alphabétique de fournisseur.<br>
+            </h4>
+            <div><br>
+                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
+                Cette requête SQL permet d'identifier les fournisseurs de KDou, leur ville et leur pays d'origine. Elle aide l'entreprise à mieux connaître la provenance de ses produits, à repérer les fournisseurs proches géographiquement et à envisager des approvisionnements plus locaux afin de réduire son impact environnemental.
+                <br><br>
+                <h4 class = "ptititre">Requête en SQL:</h4><br>
+                SELECT Fournisseur.Societe, Fournisseur.Ville, Pays.PaysFR
+                <br>FROM Fournisseur
+                <br>INNER JOIN Pays ON Fournisseur.NoPays = Pays.NoPays
+                <br>ORDER BY Fournisseur.Societe ASC;<br><br>
+                <h4 class = "ptititre">Explication de la conception:</h4><br>
+                Cette requête utilise INNER JOIN pour relier les tables Fournisseur et Pays grâce à NoPays, afin d'afficher le nom de la société, sa ville et son pays. ORDER BY Fournisseur.Societe ASC classe les fournisseurs par ordre alphabétique, ce qui facilite la lecture et l'analyse de leur répartition géographique.
+                <br><br>
+                <h4 class = "ptititre">Résultat:</h4><br>
+                <img src="Requete créée.png" alt = "Table résultat de la requête 4"><br>
+            </div>
+        </article>
+        <article>
+            <h4 class="requete">
+                Requetes n°1: On veut comme indicateur le CA
+                total généré à ce jour avec les fournisseurs de l’UE ?<br>
+            </h4>
+            <div><br>
+                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
+                Cette requête SQL permet à KDou de mesurer le chiffre d’affaires généré par les fournisseurs de l’Union européenne. Elle aide à analyser l’origine des produits, à envisager des approvisionnements plus locaux pour réduire l’impact environnemental et à renforcer son image éco-responsable, tout en recherchant une meilleure rentabilité.
+                <br><br>
+                <h4 class = "ptititre">Requête en SQL:</h4><br>
+                SELECT Sum([DetailCommande].[Quantité]*[Produit].[CoutAchat]*[Categorie].[CoefMarge]*(1-[DetailCommande].[Remise (%)])) AS CA_Total_UE
+                <br>FROM (((Pays INNER JOIN Fournisseur
+                <br>ON Pays.NoPays = Fournisseur.NoPays)<br>
+                INNER JOIN Produit ON Fournisseur.NoFour = Produit.NoFour)<br>
+                INNER JOIN Categorie ON Produit.CodeCateg = Categorie.CodeCateg)<br>
+                INNER JOIN DetailCommande ON Produit.[RefProd] = DetailCommande.[Réf produit]<br>
+                WHERE Pays.UE="Membre";<br><br>
+                <h4 class = "ptititre">Explication de la conception:</h4><br>
+                Pour concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
+                <br><br>
+                <h4 class = "ptititre">Résultat:</h4><br>
+                <img src="requete 2.png" alt = "Table résultat de la requête 1" height="58" width="152"/><br>
+            </div>
+        </article>
 
     </section>
 </main>
