@@ -12,6 +12,9 @@ html{
 body{
     font-family: Arial, sans-serif;
     background-color:#f5f1f8;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
 }
 
 /* HEADER */
@@ -40,7 +43,11 @@ nav ul {
     gap: 8rem;
     list-style: none;
 }
-
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
 li > a{
     text-decoration: none;
 }
@@ -61,9 +68,11 @@ li > a:hover {
     padding-bottom:0.3rem;
     margin-bottom:1rem;
 }
+
 main{
     display:grid;
     grid-template-columns: 150px 1fr;
+    flex:1;
 }
 /* Section */
 .TitreSec{

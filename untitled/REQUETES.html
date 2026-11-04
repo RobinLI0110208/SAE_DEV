@@ -31,19 +31,17 @@
         </ul>
     </aside>
     <section>
+        <h1 id ="Econo" class="TitreSec">Ecocomie de KDou</h1><br><br>
         <article>
-            <h1 id ="Econo" class="TitreSec">Ecocomie de KDou</h1><br><br>
-
-            <h4>
+            <h4 class ="requete">
                 Requetes n°1: On veut comme indicateur le CA
                 total généré à ce jour avec les fournisseurs de l’UE ?<br>
-
-            </h4>
-            <div><br>
-                L'intérêt de la requête dans le contexte:<br>
+            </h4><br>
+            <div>
+                <h4 class="ptititre">L'intérêt de la requête dans le contexte:</h4><br>
                 Cette requête SQL permet à KDou de mesurer le chiffre d’affaires généré par les fournisseurs de l’Union européenne. Elle aide à analyser l’origine des produits, à envisager des approvisionnements plus locaux pour réduire l’impact environnemental et à renforcer son image éco-responsable, tout en recherchant une meilleure rentabilité.
                 <br><br>
-                Requête en SQL:<br>
+                <h4 class = "ptititre">Requête en SQL:</h4><br>
                 SELECT Sum([DetailCommande].[Quantité]*[Produit].[CoutAchat]*[Categorie].[CoefMarge]*(1-[DetailCommande].[Remise (%)])) AS CA_Total_UE
                 <br>FROM (((Pays INNER JOIN Fournisseur
                 <br>ON Pays.NoPays = Fournisseur.NoPays)<br>
@@ -54,8 +52,8 @@
                 Explication de la conception:<br>
                 Pour concevoir cette requête, on utilise cinq tables : Pays, Fournisseur, Produit, Categorie et DetailCommande, que l'on relie avec des INNER JOIN grâce à leurs clés communes. Ensuite, on utilise SUM() pour calculer le chiffre d'affaires total en tenant compte des quantités, du coût d'achat, de la marge et des remises. Enfin, la condition WHERE Pays.UE="Membre" permet de ne prendre en compte que les fournisseurs des pays membres de l'Union européenne. Le résultat final est nommé CA_Total_UE grâce à la commande AS, afin de faciliter son identification.
                 <br><br>
-                Résultat:<br>
-                <img src="requete 2.png" alt = "caca" height="58" width="152"/><br><br><br>
+                <h4 class = "ptititre">Résultat:</h4><br>
+                <img src="Requete1.png" alt = "Table résultat de la requête 1" height="58" width="152"/><br><br><br>
             </div>
         </article>
         <article>
@@ -78,24 +76,23 @@
                 Pour concevoir cette requête, on utilise la table Clientele, qu'on joint avec elle-même afin de relier les clients partenaires à leurs clients pilotes, ainsi que la table Commande. Il a ensuite fallu compter le nombre de commandes de chaque client afin de comparer l'activité des clients partenaires avec celle de leurs clients pilotes. Enfin, on ne conserve que les couples ayant le même nombre de commandes.
                 <br><br>
                 <h4 class = "ptititre">Résultat:</h4><br>
-                <img src="Requete5.png" alt = "Table résultat de la requête 2"/>
+                <img src="Requete2.png" alt = "Table résultat de la requête 2"><br><br><br>
             </div>
         </article>
         <article>
-            <h4>
-                <br>Requetes n°3: On veut comme indicateur le chiffre d’affaire
+            <h4 class="requete">
+                Requetes n°3: On veut comme indicateur le chiffre d’affaire
                 généré (montant total des ventes) annuel pour les catégories desserts ou boissons.<br>
-
             </h4>
             <div><br>
-                L'intérêt de la requête dans le contexte:<br><br>
+                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
                 Pilotage des gammes clés : Permet de suivre l'évolution annuelle du Chiffre d'Affaires net sur deux catégories stratégiques (Boissons et Desserts).<br><br>
 
                 Calcul de rentabilité réelle : Le calcul intègre la réalité commerciale de KDOU : le coût d'achat fournisseur, le coefficient de marge appliqué et les remises accordées aux clients.<br><br>
 
                 Reporting direct : Génère un tableau de bord immédiatement exploitable en réunion grâce à la ligne "TOTAL", évitant de devoir exporter les données vers Excel pour faire l'addition.<br>
                 <br><br>
-                Requête en SQL:<br>
+                <h4 class ="ptititre">Requête en SQL:</h4><br>
                 SELECT CStr(Year(cmd.DateCde)) AS Annee, c.NomCateg, SUM(dc.Quantité * (p.CoutAchat * c.CoefMarge) * (1 - dc.[Remise (%)])) AS ChiffreAffaires<br>
                 FROM ((Categorie AS c<br>
                 INNER JOIN Produit AS p ON c.CodeCateg = p.[Codecateg])<br>
@@ -105,7 +102,6 @@
                 GROUP BY Year(cmd.DateCde), c.NomCateg<br><br>
 
                 UNION ALL<br><br>
-
                 SELECT "" AS Annee, "TOTAL" AS NomCateg, SUM(dc.Quantité * (p.CoutAchat * c.CoefMarge) * (1 - dc.[Remise (%)])) AS ChiffreAffaires<br>
                 FROM ((Categorie AS c<br>
                 INNER JOIN Produit AS p ON c.CodeCateg = p.[Codecateg])<br>
@@ -113,73 +109,16 @@
                 INNER JOIN Commande AS cmd ON dc.[N° commande] = cmd.[N° commande]<br>
                 WHERE c.NomCateg In ('Boissons','Desserts');
                 <br><br>
-                Explication de la conception:<br>
-                La principale difficulté a été de faire fonctionner l'assemblage avec UNION ALL, car Microsoft Access bloquait la requête en signalant une incompatibilité de type. L'extraction de l'année renvoyait un nombre alors que la ligne du total général utilisait du texte pour la case vide, ce qui a obligé à chercher comment convertir l'année en texte pour aligner les deux structures. Un autre blocage est venu du fonctionnement même d'Access SQL, qui ne propose pas de fonction automatique de sous-totalisation : il a fallu comprendre qu'il n'y avait pas d'autre choix que de réécrire entièrement le bloc de calcul et de jointures une seconde fois pour fabriquer manuellement cette ligne de total. L'écriture du FROM a également posé problème à cause de la syntaxe très rigide d'Access, qui rejetait la requête tant que chaque niveau de jointure n'était pas scrupuleusement encadré par des parenthèses imbriquées. Enfin, les erreurs de champs introuvables ont nécessité des allers-retours en mode création pour démêler les légendes affichées à l'écran des véritables noms techniques des colonnes dans la base KDOU.<br><br>
-                Résultat:<br>
-                <img src="REQUETE2.png" alt = "caca" "/>
-        </article>
-        <article>
-            <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1>
-        </article>
-        <article>
-            <br><h4 class = "requete">
-                Requetes n°3: Nous cherchons combien de produits proviennet de fournisseurs hors Union européenne<br>
-            </h4>
-            <div><br>
-                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4>
-                Cette requête permet à KDou de voir son impact environmentale. Les produits venant de fournisseurs européens font des trajets plus long et son donc plus polluants. KDou pourrait donc essayer de trouver plus de fournisseur locaux.
-                <br><br>
-                <h4 class = "ptititre">Requête en SQL:</h4>
-                SELECT Count() AS NbProduitsHorsUE<br>
-                FROM Pays
-                INNER JOIN Fournisseur<br>
-                ON Pays.NoPays = Fournisseur.NoPays<br>
-                INNER JOIN Produit<br>
-                ON Fournisseur.NoFour = Produit.NoFour<br>
-                WHERE Pays.UE <> "Membre";<br><br>
-                <h4 class = "ptititre">Explication de la conception:</h4>
-                Pour concevoir cette requête, on utilise les tables Pays, Fournisseur et Produit, reliées entre elles grâce à des INNER JOIN. La condition WHERE permet de ne conserver que les produits provenant de fournisseurs situés hors de l'Union européenne. Enfin, la fonction COUNT() permet de compter le nombre de produits concernés.
-                <br><br>
-                <h4 class = "ptititre">Résultat:</h4>
-                <img src="RRequete.png" alt = "Table résultat de la 3"/>
+                <h4 class ="ptititre">Explication de la conception:</h4><br>
+                La difficulté principale était le blocage d'Access sur l'UNION ALL dû au conflit de type entre l'année numérique et le texte du total, résolu grâce à CStr(). S'y est ajoutée l'absence de sous-total automatique sous Access, obligeant à réécrire entièrement le bloc de calcul pour générer la ligne de total. Enfin, il a fallu respecter l'imbrication stricte des parenthèses dans le FROM et identifier en mode création les vrais noms de colonnes masqués par les légendes.<br><br>
+                <h4 class ="ptititre">Résultat:</h4><br>
+                <img src="Requete3.png" alt = "Table résultat de la requête 3"><br><br>
             </div>
-        </article>
-        <article>
-            <h4 class = "requete">
-                Requetes n°4 : Nous cherchons a calculer le nombre de produits carnés non commandés actuellement
-            </h4>
-        <div><br>
-        <h4 class = "ptititre">L'intéret de cette requête dans le contexte : </h4> <br>
-            Cet indicateur sert à repérer les viandes qui ne se vendent pas du tout.
-            Pour KDou, cela permet de nettoyer le catalogue en supprimant les produits inutiles. En éliminant ces références, l'entreprise réduit ses coûts de stockage, améliore sa rentabilité et peut libérer de la place pour de futurs produits plus écologiques.
-        </h4>
-        <br><h4
-        class  "ptititre"> Requète en SQL :
-        </h4><br>
 
-            <p>   SELECT
-                Categorie.NomCateg,
-                Produit.RefProd,
-                Produit.NomProd<br>
-                FROM<br>
-                Categorie
-                INNER JOIN Produit ON
-            </br>Categorie.CodeCateg = Produit.CodeCateg <br>
-                WHERE<br>
-                Categorie.NomCateg = "Viandes"
-                AND Produit.RefProd NOT IN <br> (
-                SELECT
-                DetailCommande.[Réf produit]
-                FROM
-                DetailCommande
-                );
-            <P/>
-            <br>
-            <h4 class = "ptititre"> Explication de la conception :
         </article>
         <article>
             <h4 class="requete">
-                <br>Requetes n°5 : Afficher le nom de la société de chaque fournisseur, sa ville et son pays d'origine (en français), triés par ordre alphabétique de fournisseur.<br>
+                <br>Requetes n°4 : Afficher le nom de la société de chaque fournisseur, sa ville et son pays d'origine (en français), triés par ordre alphabétique de fournisseur.<br>
             </h4>
             <div><br>
                 <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
@@ -194,10 +133,117 @@
                 Cette requête utilise INNER JOIN pour relier les tables Fournisseur et Pays grâce à NoPays, afin d'afficher le nom de la société, sa ville et son pays. ORDER BY Fournisseur.Societe ASC classe les fournisseurs par ordre alphabétique, ce qui facilite la lecture et l'analyse de leur répartition géographique.
                 <br><br>
                 <h4 class = "ptititre">Résultat:</h4><br>
-                <img src="CACA.png" alt = "Table résultat de la requête 4"><br>
+                <img src="Requete4.png" alt = "Table résultat de la requête 4"><br><br><br>
             </div>
         </article>
+        <h1 id ="Ecolo" class="TitreSec">Ecologie de KDou</h1>
+        <article>
+            <br><h4 class = "requete">
+                Requetes n°5: Nous cherchons combien de produits proviennet de fournisseurs hors Union européenne<br>
+            </h4>
+            <div><br>
+                <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4>
+                Cette requête permet à KDou de voir son impact environmentale. Les produits venant de fournisseurs européens font des trajets plus long et son donc plus polluants. KDou pourrait donc essayer de trouver plus de fournisseur locaux.
+                <br><br>
+                <h4 class = "ptititre">Requête en SQL:</h4><br>
+                SELECT Count() AS NbProduitsHorsUE<br>
+                FROM Pays
+                INNER JOIN Fournisseur<br>
+                ON Pays.NoPays = Fournisseur.NoPays<br>
+                INNER JOIN Produit<br>
+                ON Fournisseur.NoFour = Produit.NoFour<br>
+                WHERE Pays.UE <> "Membre";<br><br>
+                <h4 class = "ptititre">Explication de la conception:</h4><br>
+                Pour concevoir cette requête, on utilise les tables Pays, Fournisseur et Produit, reliées entre elles grâce à des INNER JOIN. La condition WHERE permet de ne conserver que les produits provenant de fournisseurs situés hors de l'Union européenne. Enfin, la fonction COUNT() permet de compter le nombre de produits concernés.
+                <br><br>
+                <h4 class = "ptititre">Résultat:</h4><br>
+                <img src="Requete4.png" alt = "Table résultat de la 5"><br><br><br>
+            </div>
+        </article>
+        <article>
+            <h4 class = "requete">
+                Requetes n°6 : Nous cherchons a calculer le nombre de produits carnés non commandés actuellement
+            </h4>
+        <div><br>
+        <h4 class = "ptititre">L'intéret de cette requête dans le contexte : </h4> <br>
+            Cet indicateur sert à repérer les viandes qui ne se vendent pas du tout.
+            Pour KDou, cela permet de nettoyer le catalogue en supprimant les produits inutiles. En éliminant ces références, l'entreprise réduit ses coûts de stockage, améliore sa rentabilité et peut libérer de la place pour de futurs produits plus écologiques.<br>
+        <h4 class ="ptititre"> Requète en SQL :</h4><br>
+                SELECT
+                Categorie.NomCateg,
+                Produit.RefProd,
+                Produit.NomProd<br>
+                FROM<br>
+                Categorie
+                INNER JOIN Produit ON
+                Categorie.CodeCateg = Produit.CodeCateg <br>
+                WHERE<br>
+                Categorie.NomCateg = "Viandes"
+                AND Produit.RefProd NOT IN <br> (
+                SELECT
+                DetailCommande.[Réf produit]
+                FROM
+                DetailCommande
+                );
+            <br><br>
 
+            <h4 class = "ptititre"> Explication de la conception :</h4><br>
+            La requête extrait d'abord les produits de la catégorie "Viandes" en liant les tables Categorie et Produit via leur code commun.
+            En parallèle, une sous-requête isole l'ensemble des références articles présentes dans la table DetailCommande.
+            Enfin, la condition NOT IN filtre le premier résultat pour ne conserver que les viandes  ,
+            qui n'apparaissent nulle part dans cette liste de commandes.
+            Le plus technique a été de formuler l'exclusion avec la sous-requête et le NOT IN pour cibler uniquement ce qui n'a jamais été commandé.
+            <br><br>
+            <h4 class = "ptititre">Résultat:</h4><br>
+            <img src ="Requete6.png" alt ="Table résultat de la 6"><br><br><br></div>
+        </article>
+        <article>
+            <h4 class ="requete">
+                Requetes n°7: Quel est le nombre de produits référencés par pays d'origine hors France, classé du plus grand au plus petit ?<br>
+            </h4><br>
+            <div>
+                <h4 class="ptititre">L'intérêt de la requête dans le contexte:</h4><br>
+                Cet indicateur évalue l'empreinte carbone liée au transport chez KDou. En identifiant les pays générant le plus d'importations, la direction peut cibler en priorité les filières à relocaliser vers des circuits courts afin de réduire l'impact environnemental.
+                <br><br>
+                <h4 class = "ptititre">Requête en SQL:</h4><br>
+                SELECT Pa.PaysFR AS PaysOrigine, COUNT(p.NomProd) AS NombreProduits<br>
+                FROM (Produit AS p<br>
+                INNER JOIN Fournisseur AS f ON p.NoFour = f.NoFour)<br>
+                INNER JOIN Pays AS Pa ON f.NoPays = Pa.NoPays<br>
+                WHERE Pa.PaysFR <> 'France'<br>
+                GROUP BY Pa.PaysFR<br>
+                ORDER BY COUNT(p.NomProd) DESC;
+                <br><br>
+                <h4 class ="ptititre">Explication de la conception:</h4><br>
+                La requête joint les tables Produit, Fournisseur et Pays, puis filtre les produits importés (WHERE PaysFR <> 'France'). Les fonctions COUNT() et GROUP BY comptent les articles par pays étranger, et ORDER BY ... DESC trie le tout par ordre décroissant pour faire ressortir les principales zones d'importation.
+                <br><br>
+                <h4 class = "ptititre">Résultat:</h4><br>
+                <img src="Requete1.png" alt = "Table résultat de la requête 7" height="58" width="152"/><br><br><br>
+            </div>
+        </article>
+        <article>
+        <h4 class="requete">
+            Requetes n°8: Obtenir la liste des produits importés du grand export (hors Union Européenne) dont le niveau de stock actuel est critique (inférieur à 15)<br>
+        </h4>
+        <div><br>
+            <h4 class = "ptititre">L'intérêt de la requête dans le contexte:</h4><br>
+            Mon but est d'identifier les produits lointains nécessitant un réapprovisionnement urgent afin d'anticiper la logistique, d'éviter les ruptures de stock et de planifier des solutions de transport groupées.
+            <br><br>
+            L'intérêt de ma requête est d'optimiser la logistique éco-responsable de KDou. Importer en urgence de petites quantités par avion depuis des pays lointains pollue énormément. En ciblant ces stocks bas, je permets à l'entreprise soit de substituer l'offre par des alternatives européennes, soit de grouper les commandes internationales pour maximiser la rentabilité.
+            <br><br>
+            <h4 class = "ptititre">Requête en SQL:</h4><br>
+            SELECT Produit.NomProd, Fournisseur.Societe, Pays.PaysFR, Produit.UnitStock<br>
+            FROM Pays INNER JOIN (Fournisseur INNER JOIN Produit ON Fournisseur.NoFour = Produit.NoFour)<br>
+            ON Pays.NoPays = Fournisseur.NoPays<br>
+            WHERE (((Pays.UE) = "Hors") AND ((Produit.UnitStock) &lt; 15))<br>
+            ORDER BY Produit.UnitStock;<br>
+            <h4 class = "ptititre">Explication de la conception:</h4><br>
+            Pour concevoir cette requête, on utilise les tables Produit, Fournisseur et Pays. On joint la table Produit à la table Fournisseur grâce au numéro de fournisseur, puis la table Fournisseur à la table Pays grâce au numéro de pays, afin de connaître le pays d'origine de chaque produit. On ne conserve ensuite que les produits venant de pays hors Union Européenne et dont le stock est inférieur à 15. Enfin, on trie les résultats par stock croissant.
+            <br><br>
+            <h4 class = "ptititre">Résultat:</h4><br>
+            <img src="Requete8.png" alt = "Table résultat de la requête 8"/>
+        </div>
+        </article>
     </section>
 </main>
 <footer>
